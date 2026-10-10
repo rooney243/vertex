@@ -1,0 +1,533 @@
+generator client {
+  provider = "prisma-client-js" 
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CourseStatus {
+  DRAFT
+  PENDING
+  EDITING
+  PUBLISHED
+  ARCHIVED
+}
+
+
+enum LessonStatus {
+  DRAFT
+  EDITING
+  PENDING
+  PUBLISHED
+  ARCHIVED
+}
+enum NotificationType {
+  // =========================
+  // Admin
+  // =========================
+
+  INSTRUCTOR_REQUEST
+
+  COURSE_SUBMITTED
+  COURSE_UPDATED
+
+  LESSON_SUBMITTED
+  LESSON_UPDATED
+
+  PROJECT_SUBMITTED
+  PROJECT_UPDATED
+
+  // =========================
+  // Instructor
+  // =========================
+
+  NEW_ENROLLMENT
+
+  DISCUSSION_QUESTION
+  DISCUSSION_REPLY
+
+  PROJECT_SUBMISSION
+  PROJECT_RESUBMISSION
+
+  PROJECT_FEEDBACK
+
+  COURSE_REVIEW
+
+  COURSE_APPROVED
+  COURSE_REJECTED
+
+  LESSON_APPROVED
+  LESSON_REJECTED
+
+  PROJECT_APPROVED
+  PROJECT_REJECTED
+
+  // =========================
+  // Student
+  // =========================
+
+  INSTRUCTOR_REQUEST_APPROVED
+  INSTRUCTOR_REQUEST_REJECTED
+
+
+}
+
+
+
+enum MessageType {
+  TEXT
+  IMAGE
+  AUDIO
+  FILE
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  role          String   @default("user")
+  accountStatus String    @default("ACTIVE")
+
+  // العلاقات
+  sessions          Session[]
+  accounts          Account[]
+  instructor        Instructor?
+  enrollments       Enrollment[] 
+  ActivityLogs      ActivityLog[]
+  Requests          Requests[]       
+  Notifications     Notification[]      
+  DiscussAnss       DiscussAns[]
+  DiscussQuess      DiscussQues[]
+  SentMessages      Message[]       @relation("SentMessages")
+  ChatParticipantss ChatParticipants[]
+  @@map("user")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model Instructor {
+  id                  String   @id @default(cuid())
+  userId              String   @unique    
+  bio                 String
+  specialization      String?
+  cvFile              String
+  approvalStatus      String       @default("PENDING")
+  approvalDate        DateTime?  
+  accountStatus       String      @default("ACTIVE")
+  user                User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courses             Course[] 
+}
+
+
+
+model Course {
+  id              String     @id @default(cuid())
+  instructor_id   String
+  title           String
+  subtitle        String
+  description     String?
+  price           Float?        @default(0) // تغيير لـ Float
+  image           String?
+  instructor      Instructor    @relation(fields: [instructor_id], references: [id], onDelete: Cascade)
+  status          CourseStatus        @default(DRAFT)
+  subCategoryId   String?
+  enrollmentCount Int        @default(0)
+  ratingsCount    Int        @default(0)
+  averageRating   Float      @default(0) 
+  publishedAt     DateTime?    
+  sections        Section[]    
+  enrollments     Enrollment[] 
+  DiscussQuess    DiscussQues[]
+  courses         TagCourse[]
+  subCategory     SubCategory?  @relation(fields: [subCategoryId], references: [id])
+  @@map("course")
+}
+
+model Tag{
+  id          String    @id @default(cuid())
+  title       String
+  tags TagCourse[]
+}
+
+model TagCourse{
+  id        String      @id    @default(cuid())
+  courseId  String
+  tagId     String
+  course    Course     @relation(fields:[courseId],references:[id],  onDelete: Cascade)
+  tag       Tag        @relation(fields:[tagId],references:[id],  onDelete: Cascade)
+  @@unique([courseId, tagId])
+}
+
+model Section {
+  id          String   @id @default(cuid())
+  courseId    String
+  title       String
+  description String?
+  order       Int      
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  
+  lessons     Lesson[]   // إضافة هذه
+
+  @@map("section")
+  @@unique([courseId,order])
+}
+
+model Lesson { // تغيير الاسم لـ Lesson (حرف كبير)
+  id                  String  @id @default(cuid())
+  sectionId           String
+  title               String
+  description         String?
+  videoURL            String?
+  image               String?
+  attachment          String?
+  duration            Int?
+  order               Int           
+  status              LessonStatus      @default(DRAFT)       
+  accessAble          Boolean     @default(false)
+  type                String      @default("chapter")
+  publishedAt         DateTime?    
+  section             Section     @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  questions           Question[] // إضافة هذه
+  StudentProgresses   StudentProgress[]
+  submissions         Submission[]
+  @@map("lesson")
+  @@unique([sectionId, order])
+}
+
+
+model StudentProgress{
+  id            String      @id @default(cuid())
+  watchTime     String
+  lessonId      String  
+  isCompleted   Boolean      @default(false)
+  enrollmentId  String  
+  attempts      Int?   
+  updatedAt     DateTime     @default(now())
+  lesson        Lesson       @relation(fields:[lessonId],references:[id],onDelete:Cascade)
+  enrollment    Enrollment   @relation(fields:[enrollmentId],references:[id],onDelete:Cascade)
+@@unique([enrollmentId, lessonId])
+}
+
+model Question {
+  id           String   @id @default(cuid())
+  lessonId    String
+  questionText String
+  lesson      Lesson  @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  
+  answers      Answer[]
+
+  @@map("question")
+}
+
+model Answer {
+  id         String   @id @default(cuid())
+  questionId String
+  answerText String
+  isCorrect  Boolean
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+}
+
+model Enrollment {
+  id                String   @id @default(cuid())
+  userId            String
+  courseId          String
+  enrollmentDate    DateTime @default(now())
+  status            String  @default("Enrolled")
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course            Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  
+  reviews           Review[] // إضافة هذه
+  payments          Payment[] // إضافة هذه (إذا كنت ستربط الدفع بالاشتراك)
+  submissions       Submission[]
+  StudentProgresses StudentProgress[]
+
+  @@map("enrollment")
+}
+
+model Review {
+  id           String     @id @default(cuid())
+  enrollmentId String
+  rate         Int        // تغيير لـ Int (مثلاً من 1 لـ 5)
+  comment      String
+  enrollment   Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  @@unique([enrollmentId])
+  @@map("review")
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+model Payment {
+  id              String        @id @default(cuid())
+  enrollmentId    String
+  paymentDate     DateTime      @default(now())
+  paymentAmount   Float
+  paymentStatus   PaymentStatus @default(PENDING)
+  platformFeeRate Int
+  enrollment      Enrollment    @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+
+  @@map("payment")
+}
+
+
+model Submission{
+  id              String    @id @default(cuid())
+  enrollmentId    String
+  lessonId        String    
+  submissionDate  DateTime  
+  fileURL         String
+  feedBack        String?
+  grade           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt       
+  lastSubmittedAt DateTime @default(now())    
+  enrollment      Enrollment  @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  lesson          Lesson  @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+}
+
+
+model DiscussQues {
+  id              String   @id @default(cuid())
+  title           String
+  content         String
+  imageUrl        String?
+  createdAt       DateTime     @default(now())
+  authorId        String
+  courseId        String
+  course          Course        @relation(fields:[courseId] , references:[id],onDelete:Cascade)
+  user            User          @relation(fields: [authorId], references: [id])
+  DiscussAnss     DiscussAns[]
+
+}
+
+model DiscussAns {
+  id              String   @id @default(cuid())
+  comment         String
+  imageUrl        String?
+  questionId      String
+  userId          String
+  createdAt       DateTime      @default(now())
+  DiscussQuess    DiscussQues   @relation(fields: [questionId], references: [id])
+  user            User          @relation(fields: [userId], references: [id])
+  parentId        String?     
+  parent          DiscussAns?   @relation("ReplyTo", fields: [parentId], references: [id])
+  replies         DiscussAns[]  @relation("ReplyTo")
+}
+
+model ActivityLog {
+  id              String    @id   @default(cuid())
+  adminId         String
+  action          String
+  itemType        String
+  itemTitle       String
+  itemId          String  
+  details         String
+  createdAt       DateTime        @default(now())
+  admin           User            @relation(fields: [adminId], references: [id])
+  
+}
+
+model Requests{
+  id                  String    @id   @default(cuid())
+  userId              String    
+  targetType          String          @default("course")
+  targetId            String  
+  createdAt           DateTime        @default(now())
+  status              String          @default("PENDING")
+  reason              String?
+  reviewedAt          DateTime?
+  RequestAttachments  RequestAttachment[]
+  user                User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+}
+
+model RequestAttachment{
+  id                 String    @id   @default(cuid())
+  requestId          String    @unique
+  fileURL            String
+  request            Requests  @relation(fields:[requestId],references:[id],onDelete:Cascade)
+}
+
+model Category{
+  id              String    @id     @default(cuid())
+  title           String
+  description     String?
+  subCategories   SubCategory[]
+}
+
+model SubCategory{
+  id              String     @id     @default(cuid())
+  title           String
+  categoryId      String
+  description     String?
+  slug            String     @unique
+  courses         Course[]
+  category        Category           @relation(fields:[categoryId],references:[id],onDelete:Cascade) 
+}
+
+model Notification {
+  id        String @id @default(cuid())
+  userId    String
+  type      NotificationType
+  title     String
+  message   String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+
+model Message{
+  id          String      @id   @default(cuid())
+  text        String?      
+  mediaUrl    String?
+  type        String   // "text" | "image" | "audio" | "file"
+  senderId    String
+  chatId      String
+  createdAt   DateTime    @default(now())    
+  isDeleted   Boolean     @default(false)
+  status      String      @default("SENT")
+  sender      User        @relation("SentMessages",fields: [senderId],references: [id])
+  chat        Chat        @relation(fields:[chatId],references:[id])
+  @@index([chatId])
+  @@index([senderId])
+}
+
+model Chat{
+  id                String      @id @default(cuid())
+  type              String
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  messages          Message[]
+  participants      ChatParticipants[]
+}
+
+
+model ChatParticipants{
+  id        String      @id   @default(cuid())
+  chatId    String
+  userId    String
+  role      String  
+  joinedAt  DateTime    @default(now())
+  user      User        @relation(fields:[userId],references:[id],onDelete:Cascade)
+  chat      Chat        @relation(fields:[chatId],references:[id],onDelete:Cascade)
+  @@unique([chatId, userId])
+  @@index([userId])
+}
+
+model Platform{
+  id                String    @id   @default(cuid())
+  name              String    
+  logoURL           String
+  description       String?
+  timezone          String?
+  defaultCurrency   String
+  defaultLanguage   String
+  contactEmail      String  
+}
+
+model CourseApproval{
+  id                String    @id     @default(cuid())
+  requireApproval   Boolean
+}
+
+model CoursePricing{
+  id                String    @id   @default(cuid())
+  allowFreeCourses  Boolean
+  allowPaidCourses  Boolean
+  minPrice          String
+  MaxPrice          String  
+}
+
+model RevenueSettings{
+  id              String  @id  @default(cuid())
+  platformShare   Int
+}
+
+model CourseContentRequirements{
+  id              String  @id  @default(cuid())
+  description     Boolean
+  image           Boolean
+  category        Boolean
+  section         Boolean
+  lesson          Boolean   
+  quiz            Boolean
+  project         Boolean
+  tag             Boolean
+}
+
+model Hero{
+  id                    String    @id     @default(cuid())   
+  title                 String
+  description           String
+  primaryButtonText     String  
+  primaryButtonLink     String  
+  secondaryButtonText   String
+  imageUrl              String
+  secondaryButtonLink   String
+}
+
+
+model MaintenanceSettings {
+  id              String    @id @default(cuid())
+  enabled         Boolean   @default(false)
+  message         String
+  endTime         DateTime?
+}

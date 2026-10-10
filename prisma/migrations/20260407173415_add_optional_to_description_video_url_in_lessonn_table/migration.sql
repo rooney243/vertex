@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "lesson" ALTER COLUMN "description" DROP NOT NULL,
+ALTER COLUMN "videoURL" DROP NOT NULL;

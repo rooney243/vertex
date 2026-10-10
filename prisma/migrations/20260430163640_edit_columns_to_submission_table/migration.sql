@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "Submission" ALTER COLUMN "feedBack" DROP NOT NULL,
+ALTER COLUMN "grade" DROP NOT NULL;
