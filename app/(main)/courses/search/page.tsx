@@ -1,23 +1,52 @@
 // 'use client'
  
 import { getPlatform } from '@/actions/admin/settings/platform/get-platform';
-import { getCourses } from '@/actions/course/get-courses';
+import { getCategories } from '@/actions/courses/get-categories';
+import { getCourses } from '@/actions/courses/get-courses';
+import { getFilters } from '@/actions/courses/get-filters';
 // import { BreadcrumbBasic } from '@/components/search/BreadcrumpBasic';
-import Filter from '@/components/dashboard/search/Filter';
-import ItemList from '@/components/dashboard/search/ItemList';
+import Courses from '@/components/dashboard/Courses/Courses'
+import { toArray } from '@/lib/toArray';
 // import { ToggleGroupSpacing } from '@/components/search/ToggleGroupSpacing';
 const Page = async ({searchParams}:{searchParams:Record<string,string>}) => {
   
   const params = await searchParams;
 
-    const {tagId}=await searchParams
-    const {sort}=await searchParams
+
+const searchParam=await searchParams
+
+const categoryId= searchParam.category
 
 
+const filters=await getFilters(categoryId)
+const sort=searchParam.sort as "price" | "rating" | "enrolled"
+const page=searchParam.page ?? '1'
 
-    const courses=await getCourses(params.query,tagId,sort)
+const query=searchParam.query ?? ''
+const selectedSubCategories = toArray( searchParam.subCategory)
+const selectedTags = toArray(searchParam.tag)
+const selectedPrices = toArray(searchParam.price)
 
-  const platform=await getPlatform()
+const categories=await getCategories()
+const courses = await getCourses(
+  query,
+  sort,
+  Number(page),
+  2,
+  categoryId,
+  {
+    subCategories: selectedSubCategories,
+    tags: selectedTags,
+    prices: selectedPrices,
+  }
+)
+
+
+console.log(params.query);
+
+    // const courses=await getCourses(params.query,tagId,sort)
+
+  // const platform=await getPlatform()
 
 
 
@@ -40,9 +69,9 @@ const Page = async ({searchParams}:{searchParams:Record<string,string>}) => {
 <>
     {/* <div> {param.q} </div> */}
     {/* <BreadcrumbBasic/> */}
-    
-    <Filter tags={courses?.tags}/>
-    <ItemList courses={courses?.courses} platform={platform}/>
+    <Courses courses={courses} categories={categories}  filters={filters}/>
+    {/* <Filter tags={courses?.tags}/>
+    <ItemList courses={courses?.courses} platform={platform}/> */}
   </>
   
   )

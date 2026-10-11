@@ -88,6 +88,7 @@ export const getCourses = async (
     },
   });
 
+
   // جلب الـ tags المرتبطة بالكورسات المطابقة للبحث
   const tags = await prisma.tag.findMany({
     where: {

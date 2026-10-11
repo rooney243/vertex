@@ -1,52 +1,58 @@
 'use client'
+
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import React from 'react'
 
-
-interface CourseInstructorProps{
-  instructor:{
-    image?:string
-    name:string
-    specialization:string
-    id:string
+interface CourseInstructorProps {
+  instructor: {
+    image?: string
+    name: string
+    specialization: string
+    id: string
   }
 }
-const CourseInstructor = ({instructor}:CourseInstructorProps) => {
-const router=useRouter()
 
-return (
-<div className="w-1/3 rounded-xl p-5 h-fit 
-   flex flex-col gap-4  shadow-md border ">
+const CourseInstructor = ({ instructor }: CourseInstructorProps) => {
+  const router = useRouter()
 
-  {/* العنوان */}
-  <h2 className="text-lg font-semibold border-b  pb-2">
-    Instructor
-  </h2>
+  return (
+    <div className="h-fit w-full rounded-xl border p-4 shadow-md sm:p-5 sm:w-1/3">
+      <div className="flex flex-col gap-4">
+        <h2 className="border-b pb-2 text-lg font-semibold">
+          Instructor
+        </h2>
 
-  {/* بيانات المدرّس */}
-  <div className="flex items-center gap-4">
-    {instructor?.image ? <Image
-      src={instructor?.image || ''}
-      width={80}
-      height={80}
-      alt="Instructor avatar"
-      className="rounded-full border "
-    />: <span       className="rounded-full h-10 w-10 items-center flex justify-center  border "
->{instructor?.name?.[0]}</span>}
+        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+          {instructor?.image ? (
+            <Image
+              src={instructor.image}
+              width={80}
+              height={80}
+              alt="Instructor avatar"
+              className="size-12 shrink-0 rounded-full border object-cover sm:size-20"
+            />
+          ) : (
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-full border sm:size-20">
+              {instructor?.name?.[0]}
+            </span>
+          )}
 
-    <div className="flex flex-col">
-      <span className="font-semibold text-base cursor-pointer" 
-      onClick={()=>{router.push(`/profile/${instructor?.id}`)}}>
-        {instructor?.name}
-      </span>
-      <span className="text-sm ">
-        {instructor?.specialization}
-      </span>
+          <div className="flex min-w-0 flex-col gap-1">
+            <span
+              className="cursor-pointer break-words text-base font-semibold"
+              onClick={() => router.push(`/profile/${instructor?.id}`)}
+            >
+              {instructor?.name}
+            </span>
+
+            <span className="break-words text-sm text-muted-foreground">
+              {instructor?.specialization}
+            </span>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-</div>
-
   )
 }
 

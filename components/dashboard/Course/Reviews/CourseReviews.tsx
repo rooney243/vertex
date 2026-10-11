@@ -7,71 +7,71 @@ import { Button } from '@/components/ui/button'
 import { useParams, useRouter } from 'next/navigation'
 import { AddReview } from './AddReview'
 
-
-interface CourseReviewsPropsType{
-  reviews:{
-      name:string 
-    , rate:number 
-    ,comment:string
-    }[],
-  ratingStats:{
-    averageRating:number
-    totalReviews:number
-    counts:number[]
+interface CourseReviewsPropsType {
+  reviews: {
+    name: string
+    rate: number
+    comment: string
+  }[]
+  ratingStats: {
+    averageRating: number
+    totalReviews: number
+    counts: number[]
   }
 }
-const CourseReviews = ({ reviews, ratingStats }:CourseReviewsPropsType) => {
+
+const CourseReviews = ({ reviews, ratingStats }: CourseReviewsPropsType) => {
   const { slug } = useParams()
   const router = useRouter()
 
   return (
-    <div className='px-10 flex gap-25'>
+    <div className="flex flex-col gap-8 px-4 sm:px-6 lg:flex-row lg:gap-25 lg:px-10">
 
-      <div className='flex-1/3 flex flex-col gap-4'>
-        {/* showing rating */}
+      {/* Rating summary */}
+      <div className="flex w-full flex-col gap-4 lg:flex-1/3">
         <h2 className="text-2xl font-semibold text-foreground">
           Learner reviews
         </h2>
 
-        <div className='flex flex-col'>
-          <span className='text-4xl text-foreground'>
+        <div className="flex flex-col">
+          <span className="text-4xl text-foreground">
             {ratingStats?.averageRating}
           </span>
 
-          <span className='text-muted-foreground'>
+          <span className="text-muted-foreground">
             {ratingStats?.totalReviews} reviews
           </span>
         </div>
 
-        <div className='flex flex-col gap-4'>
-          {ratingStats?.counts.map((i, index) => {
-            return (
-              <div
-                key={index}
-                className='flex gap-2 items-center text-muted-foreground'
-              >
-                <div>{Math.abs(5 - index)} stars</div>
-
-                <Progress
-                  value={+i}
-                  className='flex-1/2'
-                  id="progress-upload"
-                />
-
-                <span className='text-center'>
-                  {i}%
-                </span>
+        <div className="flex flex-col gap-4">
+          {ratingStats?.counts.map((i, index) => (
+            <div
+              key={index}
+              className="flex items-center gap-2 text-sm text-muted-foreground"
+            >
+              <div className="w-14 shrink-0 sm:w-auto">
+                {Math.abs(5 - index)} stars
               </div>
-            )
-          })}
+
+              <Progress
+                value={+i}
+                className="flex-1"
+                id="progress-upload"
+              />
+
+              <span className="w-10 shrink-0 text-right">
+                {i}%
+              </span>
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* showing reviews */}
-      <div className='flex-2/3'>
+      {/* Reviews */}
+      <div className="min-w-0 w-full lg:flex-2/3">
 
-        <div className='flex justify-between items-center'>
-          <div className='text-muted-foreground'>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="text-sm text-muted-foreground">
             {ratingStats?.totalReviews > 0
               ? `Showing ${Math.min(3, ratingStats.totalReviews)} of ${ratingStats.totalReviews}`
               : 'No reviews yet'}
@@ -86,24 +86,24 @@ const CourseReviews = ({ reviews, ratingStats }:CourseReviewsPropsType) => {
 
             {ratingStats.totalReviews > 3 && (
               <Button
-                variant={'link'}
+                variant="link"
                 onClick={() => {
                   router.push(`${slug}/reviews`)
                 }}
-                className='text-muted-foreground'
+                className="text-muted-foreground"
               >
                 View more reviews
               </Button>
             )}
           </>
         ) : (
-          <div className='flex min-h-40 items-center justify-center rounded-lg border border-dashed border-border mt-4'>
-            <div className='text-center'>
-              <p className='font-medium text-foreground'>
+          <div className="mt-4 flex min-h-40 items-center justify-center rounded-lg border border-dashed border-border">
+            <div className="px-4 text-center">
+              <p className="font-medium text-foreground">
                 No reviews yet
               </p>
 
-              <p className='mt-1 text-sm text-muted-foreground'>
+              <p className="mt-1 text-sm text-muted-foreground">
                 Be the first to review this course.
               </p>
             </div>
@@ -111,7 +111,6 @@ const CourseReviews = ({ reviews, ratingStats }:CourseReviewsPropsType) => {
         )}
 
       </div>
-
     </div>
   )
 }

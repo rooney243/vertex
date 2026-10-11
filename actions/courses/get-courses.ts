@@ -4,14 +4,50 @@ import prisma from "@/lib/prisma"
 import { Prisma } from "@prisma/client"
 
 
-export const getCourses=async(sort:'price'|'rating'|'enrolled',page:number,limit:number,categoryId:string,  filters: {
+export const getCourses=async(query:string,sort:'price'|'rating'|'enrolled',page:number,limit:number,categoryId:string,  filters: {
     subCategories: string[]
     tags: string[]
     prices: string[]
   })=>{
 
 
+const where: Prisma.CourseWhereInput = {
+  status: "PUBLISHED",
 
+  subCategory: {
+    categoryId,
+
+    ...(filters.subCategories.length > 0 && {
+      id: {
+        in: filters.subCategories,
+      },
+    }),
+  },
+
+  ...(query?.trim() && {
+    title: {
+      contains: query.trim(),
+      mode: "insensitive",
+    },
+  }),
+
+  ...(filters.tags.length > 0 && {
+    courses: {
+      some: {
+        tagId: {
+          in: filters.tags,
+        },
+      },
+    },
+  }),
+
+  ...(filters.prices.length > 0 &&
+    filters.prices.length < 2 && {
+      price: filters.prices.includes("free")
+        ? null
+        : { not: null },
+    }),
+};
 
  const orderBy:Prisma.CourseOrderByWithRelationInput =
     sort === 'price'
@@ -26,36 +62,7 @@ export const getCourses=async(sort:'price'|'rating'|'enrolled',page:number,limit
 const courses = await prisma.course.findMany({
   take: limit,
 
-  where: {
-    status: "PUBLISHED",
-
-    subCategory: {
-      categoryId,
-
-      ...(filters.subCategories.length > 0 && {
-        id: {
-          in: filters.subCategories,
-        },
-      }),
-    },
-
-    ...(filters.tags.length > 0 && {
-      courses: {
-        some: {
-          tagId: {
-            in: filters.tags,
-          },
-        },
-      },
-    }),
-
-    ...(filters.prices.length > 0 &&
-      filters.prices.length < 2 && {
-        price: filters.prices.includes("free")
-          ? null
-          : { not: null },
-      }),
-  },
+  where,
 
   include: {
 
@@ -79,9 +86,7 @@ const courses = await prisma.course.findMany({
 
 
 const coursesCount=await prisma.course.count({
-        where:{
-        status:'PUBLISHED'
-    },
+        where
 })
 
 

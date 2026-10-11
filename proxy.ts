@@ -18,7 +18,6 @@ const roleRoutes = {
     "/edit-course",
     "/asignmentReception",
     "/asignmnets",
-    "/courses",
     "/sections",
     "/lessons",
     "/exams"
@@ -76,8 +75,11 @@ export async function proxy(request: NextRequest) {
       (route) =>
         pathname === route || pathname.startsWith(`${route}/`)
     )
+ const isCourseDashboard =
+    role === "teacher" &&
+    /^\/courses\/[^/]+\/dashboard$/.test(pathname);
 
-    if (isProtectedRoute) {
+    if (isProtectedRoute || isCourseDashboard) {
       // if (session.user.role !== role) {
       //   return NextResponse.redirect(new URL("/", request.url))
       // }

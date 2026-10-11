@@ -1,12 +1,18 @@
 'use client'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
-import { SearchIcon } from 'lucide-react';
+import {  SearchIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 
 const SearchComponent = () => {
-	const router = useRouter();
+	
+  
+  const router = useRouter();
+
+
   return (
+    <div className="hidden md:block md:w-full md:max-w-/[500px] ">
+
                         <InputGroup className=" w-lg" >
                          <InputGroupInput placeholder="Search..."
                           onKeyDown={(e) => { 
@@ -21,6 +27,9 @@ const SearchComponent = () => {
           <SearchIcon />
         </InputGroupAddon>
       </InputGroup>
+</div>
+
+
 
 )
 }

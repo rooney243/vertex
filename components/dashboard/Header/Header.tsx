@@ -10,6 +10,7 @@ import { NotificationBell } from "./Notification/NotificationBell";
 import { getAllNotification } from "@/actions/notification/get-all-notification";
 import Image from "next/image";
 import { getPlatform } from "@/actions/admin/settings/platform/get-platform";
+import SearchIconComponent from "./SearchIconComponent";
 
 export default async function Header() {
   const session = await getSession();
@@ -20,12 +21,11 @@ export default async function Header() {
   return (
     <>
 
-<header className="sticky top-0 z-40 flex items-center border-b bg-background/60 backdrop-blur px-6 py-2">
-
+<header className="sticky top-0 z-40 flex items-center border-b bg-background/60 backdrop-blur px-3 sm:px-6 py-2">
       {/* Left */}
       <div className="flex flex-1 items-center gap-5">
 
-        <Link href="/" className="block h-10 w-32 shrink-0">
+        <Link href="/" className="block h-8 w-24 sm:h-10 sm:w-32 shrink-0">
          {platform?.logoURL && <Image
             src={`${platform?.logoURL}` }
             width={128}
@@ -36,23 +36,28 @@ export default async function Header() {
           />}
         </Link>
 
-        <ExploreMenu categories={categories} />
-
+              <div className="hidden sm:block">
+                <ExploreMenu categories={categories} />
+              </div>
       </div>
 
       {/* Center */}
-      <div className="w-/[500px]">
-        <SearchComponent />
-      </div>
+      
+        {/* <SearchComponent /> */}
+
+          
+
 
       {/* Right */}
-      <div className="flex flex-1 justify-end items-center gap-5">
+      <div className="flex flex-1 justify-end items-center gap-3 md:gap-5">
 
         {session?.user.role === "user" && (
-          <Button variant="outline" asChild>
+          <Button variant="outline" asChild className="hidden md:inline-flex">
             <Link href="/teaching">Teach On MyApp</Link>
           </Button>
         )}
+
+      <SearchIconComponent/>
 
         <NotificationBell notifications={notifications} />
 

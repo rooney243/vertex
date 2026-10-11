@@ -57,8 +57,8 @@ const CourseID = ({course}:courseIDPropsType) => {
     <div>
     <CourseHeader course={course} />
 
-    <div className='flex px-10 pt-20 gap-5'>
-      <div className='w-2/3'>
+    <div className='flex md:flex-row flex-col px-5 md:px-10 pt-20 gap-5'>
+      <div className='w-full md:w-2/3'>
               <h2 className="text-2xl font-semibold " >Course Content</h2>
     <CourseContent contentStats={course?.contentStats} sections={course?.sections} />
 

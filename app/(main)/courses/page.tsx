@@ -17,7 +17,7 @@ const categoryId= searchParam.category
 const filters=await getFilters(categoryId)
 const sort=searchParam.sort
 const page=searchParam.page ?? '1'
-
+const query=searchParam.query ?? ''
 
 const selectedSubCategories = toArray( searchParam.subCategory)
 const selectedTags = toArray(searchParam.tag)
@@ -25,6 +25,7 @@ const selectedPrices = toArray(searchParam.price)
 
 const categories=await getCategories()
 const courses = await getCourses(
+  query,
   sort,
   Number(page),
   2,
