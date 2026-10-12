@@ -3,35 +3,40 @@
 import UserImage from '@/components/UserImage'
 import { MessageCircle } from 'lucide-react'
 
-interface QuesDescusBodyQuesPropsType{
+interface QuesDescusBodyQuesPropsType {
   setValue: React.Dispatch<React.SetStateAction<boolean>>
-  value:boolean
-  discussion:{
-        title:string
-    id:string
-    user:{
-      name:string
-      image:string|null
+  value: boolean
+  discussion: {
+    title: string
+    id: string
+    user: {
+      name: string
+      image: string | null
     }
-    timeAgo:string
-    content:string
-    _count:{
-      DiscussAnss:number
+    timeAgo: string
+    content: string
+    _count: {
+      DiscussAnss: number
     }
   }
 }
-const QuesDescusBodyQues = ({ setValue, value, discussion }:QuesDescusBodyQuesPropsType) => {
+
+const QuesDescusBodyQues = ({
+  setValue,
+  value,
+  discussion,
+}: QuesDescusBodyQuesPropsType) => {
   return (
     <>
       {/* Question Card */}
-      <div className="bg-background rounded-xl p-6 shadow-sm space-y-4">
+      <div className="w-full min-w-0 space-y-4 rounded-xl bg-background p-4 shadow-sm sm:p-6">
 
         {/* Author Info */}
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           <UserImage isOnline user={discussion?.user} />
 
-          <div className="flex flex-col">
-            <span className="text-sm font-medium text-foreground">
+          <div className="flex min-w-0 flex-col">
+            <span className="wrap-break-word text-sm font-medium text-foreground">
               {discussion?.user?.name}
             </span>
 
@@ -42,24 +47,24 @@ const QuesDescusBodyQues = ({ setValue, value, discussion }:QuesDescusBodyQuesPr
         </div>
 
         {/* Question Title */}
-        <h2 className="text-lg font-semibold text-foreground">
+        <h2 className="wrap-break-word text-base font-semibold text-foreground sm:text-lg">
           {discussion?.title}
         </h2>
 
         {/* Question Body */}
-        <p className="text-sm text-foreground">
+        <p className="whitespace-pre-wrap wrap-break-word text-sm leading-6 text-foreground sm:text-base">
           {discussion?.content}
         </p>
 
         {/* Question Footer */}
-        <div className="flex items-center justify-between text-xs text-muted-foreground pt-2 border-t border-border mt-2">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3 text-xs text-muted-foreground sm:pt-2">
           <div
             onClick={() => {
               setValue(!value)
             }}
-            className="flex items-center gap-1.5"
+            className="flex cursor-pointer items-center gap-1.5"
           >
-            <MessageCircle className="h-4 w-4" />
+            <MessageCircle className="h-4 w-4 shrink-0" />
             <span>{discussion?._count?.DiscussAnss} reply</span>
           </div>
         </div>

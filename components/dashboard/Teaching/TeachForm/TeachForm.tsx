@@ -76,15 +76,15 @@ const TeachForm = () => {
   }
 
   return (
-    <section className="min-h-screen bg-background px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-2xl">
-        <Card className="overflow-hidden border-border bg-card shadow-lg">
-          <CardHeader className="border-b border-border">
-            <div className="mb-3 inline-flex w-fit rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+    <section className="min-h-screen bg-background px-3 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <div className="mx-auto w-full max-w-2xl">
+        <Card className="w-full overflow-hidden border-border bg-card shadow-lg">
+          <CardHeader className="space-y-3 border-b border-border p-4 sm:p-6">
+            <div className="mb-1 inline-flex w-fit max-w-full rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
               Teaching Application
             </div>
 
-            <CardTitle className="text-2xl font-bold text-card-foreground">
+            <CardTitle className="text-xl font-bold leading-tight text-card-foreground sm:text-2xl">
               Apply as an Instructor
             </CardTitle>
 
@@ -94,16 +94,18 @@ const TeachForm = () => {
             </CardDescription>
           </CardHeader>
 
-          <CardContent className="pt-6">
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+          <CardContent className="p-4 pt-5 sm:p-6 sm:pt-6">
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 sm:space-y-6">
               <Field>
                 <FieldLabel htmlFor="fullName">Full Name</FieldLabel>
+
                 <Input
                   id="fullName"
                   {...register("fullName")}
                   placeholder="Enter your full name"
-                  className="h-11"
+                  className="h-11 w-full"
                 />
+
                 {errors.fullName && (
                   <FieldError>{errors.fullName.message}</FieldError>
                 )}
@@ -111,13 +113,15 @@ const TeachForm = () => {
 
               <Field>
                 <FieldLabel htmlFor="email">Email Address</FieldLabel>
+
                 <Input
                   id="email"
                   type="email"
                   {...register("email")}
                   placeholder="name@example.com"
-                  className="h-11"
+                  className="h-11 w-full"
                 />
+
                 {errors.email && (
                   <FieldError>{errors.email.message}</FieldError>
                 )}
@@ -136,7 +140,7 @@ const TeachForm = () => {
                   id="specialization"
                   {...register("specialization")}
                   placeholder="e.g. Web Development"
-                  className="h-11"
+                  className="h-11 w-full"
                 />
 
                 {errors.specialization && (
@@ -157,7 +161,7 @@ const TeachForm = () => {
                   id="bio"
                   {...register("bio")}
                   placeholder="For example: I have experience teaching programming and simplifying concepts for beginners."
-                  className="min-h-28"
+                  className="min-h-28 w-full"
                 />
 
                 {errors.bio && (
@@ -177,7 +181,7 @@ const TeachForm = () => {
                   type="file"
                   accept=".pdf,.doc,.docx"
                   {...register("cvFile")}
-                  className="h-11 pt-2"
+                  className="h-auto min-h-11 w-full py-2"
                 />
 
                 {errors.cvFile && (
@@ -187,19 +191,24 @@ const TeachForm = () => {
                 )}
               </Field>
 
-              <div className="rounded-xl border border-border bg-muted p-4 text-sm leading-6 text-muted-foreground">
+              <div className="rounded-xl border border-border bg-muted p-3 text-sm leading-6 text-muted-foreground sm:p-4">
                 Your information will be used to review your application and
                 contact you if needed.
               </div>
 
-              <div className="flex justify-end gap-2 border-t border-border pt-4">
-                <Button type="reset" variant="outline">
+              <div className="flex flex-col-reverse gap-3 border-t border-border pt-4 sm:flex-row sm:justify-end">
+                <Button
+                  type="reset"
+                  variant="outline"
+                  className="w-full sm:w-auto"
+                >
                   Reset
                 </Button>
 
                 <Button
                   type="submit"
                   disabled={isSubmitting}
+                  className="w-full sm:w-auto"
                 >
                   {isSubmitting ? "Submitting..." : "Submit Application"}
                 </Button>

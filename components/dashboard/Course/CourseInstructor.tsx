@@ -17,7 +17,7 @@ const CourseInstructor = ({ instructor }: CourseInstructorProps) => {
   const router = useRouter()
 
   return (
-    <div className="h-fit w-full rounded-xl border p-4 shadow-md sm:p-5 sm:w-1/3">
+    <div className="h-fit w-full rounded-xl border p-4 shadow-md sm:p-5 ">
       <div className="flex flex-col gap-4">
         <h2 className="border-b pb-2 text-lg font-semibold">
           Instructor
@@ -40,13 +40,13 @@ const CourseInstructor = ({ instructor }: CourseInstructorProps) => {
 
           <div className="flex min-w-0 flex-col gap-1">
             <span
-              className="cursor-pointer break-words text-base font-semibold"
+              className="cursor-pointer wrap-break-word text-base font-semibold"
               onClick={() => router.push(`/profile/${instructor?.id}`)}
             >
               {instructor?.name}
             </span>
 
-            <span className="break-words text-sm text-muted-foreground">
+            <span className="wrap-break-word text-sm text-muted-foreground">
               {instructor?.specialization}
             </span>
           </div>

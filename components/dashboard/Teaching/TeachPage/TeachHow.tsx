@@ -4,35 +4,45 @@ import Image from 'next/image'
 
 const TeachHow = () => {
   return (
-    <div className="py-24">
-      <h2 className="text-3xl md:text-4xl font-bold text-center text-foreground mb-14">
+    <div className="py-12 sm:py-16 md:py-24 px-4 sm:px-6">
+
+      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center text-foreground mb-8 sm:mb-10 md:mb-14">
         How to begin
       </h2>
 
-      <Tabs defaultValue="overview" className='items-center'>
+      <Tabs defaultValue="overview" className="items-center w-full">
 
         <TabsList
           variant="line"
-          className="gap-8 mb-12"
+          className="w-full sm:w-auto flex flex-wrap h-auto justify-center gap-x-4 sm:gap-x-6 md:gap-x-8 gap-y-2 mb-8 sm:mb-10 md:mb-12"
         >
-          <TabsTrigger value="overview" className="text-base font-medium">
+          <TabsTrigger
+            value="overview"
+            className="text-sm sm:text-base font-medium whitespace-normal text-center"
+          >
             Plan your curriculum
           </TabsTrigger>
 
-          <TabsTrigger value="analytics" className="text-base font-medium">
+          <TabsTrigger
+            value="analytics"
+            className="text-sm sm:text-base font-medium whitespace-normal text-center"
+          >
             Record your video
           </TabsTrigger>
 
-          <TabsTrigger value="reports" className="text-base font-medium">
+          <TabsTrigger
+            value="reports"
+            className="text-sm sm:text-base font-medium whitespace-normal text-center"
+          >
             Launch your course
           </TabsTrigger>
         </TabsList>
 
         <TabsContent
           value="overview"
-          className="flex flex-col md:flex-row justify-center gap-16"
+          className="w-full flex flex-col md:flex-row items-center justify-center gap-8 sm:gap-10 md:gap-16"
         >
-          <div className="text-muted-foreground flex flex-col justify-center leading-loose max-w-md text-lg space-y-4">
+          <div className="text-muted-foreground flex flex-col justify-center leading-relaxed sm:leading-loose w-full max-w-md text-base sm:text-lg space-y-4">
             <div>
               You start with your passion and knowledge. Then choose a promising topic with the help of our Marketplace Insights tool.
             </div>
@@ -41,7 +51,7 @@ const TeachHow = () => {
               The way that you teach — what you bring to it — is up to you.
             </div>
 
-            <h2 className='text-foreground font-bold'>
+            <h2 className="text-foreground font-bold">
               How we help you
             </h2>
 
@@ -55,15 +65,15 @@ const TeachHow = () => {
             width={420}
             height={420}
             alt=""
-            className="rounded-xl object-cover"
+            className="w-full max-w-105 h-auto aspect-square rounded-xl object-cover"
           />
         </TabsContent>
 
         <TabsContent
           value="analytics"
-          className="flex flex-col md:flex-row justify-center gap-16"
+          className="w-full flex flex-col md:flex-row items-center justify-center gap-8 sm:gap-10 md:gap-16"
         >
-          <div className="text-muted-foreground flex flex-col justify-center leading-loose max-w-md text-lg space-y-4">
+          <div className="text-muted-foreground flex flex-col justify-center leading-relaxed sm:leading-loose w-full max-w-md text-base sm:text-lg space-y-4">
             <div>
               Use basic tools like a smartphone or a DSLR camera. Add a good microphone and you’re ready to start.
             </div>
@@ -72,7 +82,7 @@ const TeachHow = () => {
               If you don’t like being on camera, just capture your screen. Either way, we recommend two hours or more of video for a paid course.
             </div>
 
-            <h2 className='text-foreground font-bold'>
+            <h2 className="text-foreground font-bold">
               How we help you
             </h2>
 
@@ -86,15 +96,15 @@ const TeachHow = () => {
             width={420}
             height={420}
             alt=""
-            className="rounded-xl object-cover"
+            className="w-full max-w-105 h-auto aspect-square rounded-xl object-cover"
           />
         </TabsContent>
 
         <TabsContent
           value="reports"
-          className="flex flex-col md:flex-row justify-center gap-16"
+          className="w-full flex flex-col md:flex-row items-center justify-center gap-8 sm:gap-10 md:gap-16"
         >
-          <div className="text-muted-foreground flex flex-col justify-center leading-loose max-w-md text-lg space-y-2">
+          <div className="text-muted-foreground flex flex-col justify-center leading-relaxed sm:leading-loose w-full max-w-md text-base sm:text-lg space-y-2">
             <div>
               Gather your first ratings and reviews by promoting your course through social media and your professional networks.
             </div>
@@ -103,7 +113,7 @@ const TeachHow = () => {
               Your course will be discoverable in our marketplace where you earn revenue from each paid enrollment.
             </div>
 
-            <h2 className='text-foreground font-bold'>
+            <h2 className="text-foreground font-bold">
               How we help you
             </h2>
 
@@ -117,7 +127,7 @@ const TeachHow = () => {
             width={420}
             height={420}
             alt=""
-            className="rounded-xl object-cover"
+            className="w-full max-w-105 h-auto aspect-square rounded-xl object-cover"
           />
         </TabsContent>
 

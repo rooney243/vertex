@@ -6,19 +6,28 @@ const CourseDiscussion = async ({ idCourse }: { idCourse: string }) => {
   const Discussion = await getDiscussion(idCourse)
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background w-full min-w-0">
+
       {/* Filters Area */}
       <div className="bg-card border-b border-border">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-          <h2 className="text-xl font-bold text-foreground">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+
+          <h2 className="text-lg sm:text-xl font-bold text-foreground">
             All Questions
           </h2>
-          <AddQuesForm />
+
+          <div className="w-full sm:w-auto">
+            <AddQuesForm />
+          </div>
+
         </div>
       </div>
 
       {/* Discussions List */}
-      <CardDiscussion Discussion={Discussion} />
+      <div className="w-full min-w-0">
+        <CardDiscussion Discussion={Discussion} />
+      </div>
+
     </div>
   )
 }

@@ -8,7 +8,7 @@ import { addDiscusQuesAns } from '@/actions/discussion/add-discussion-answer'
 import { useParams } from 'next/navigation'
 
 export default function GeminiInput() {
-  const { id } = useParams<{id:string}>()
+  const { id } = useParams<{ id: string }>()
 
   const textInput = useRef<HTMLTextAreaElement>(null)
 
@@ -26,25 +26,36 @@ export default function GeminiInput() {
   }
 
   return (
-    <div className="group relative flex items-end w-full max-w-3xl gap-2 p-1.5 bg-secondary/50 rounded-[26px] border border-input transition-all focus-within:border-primary/50 focus-within:ring-1 focus-within:ring-primary/20">
-
+    <div
+      className={cn(
+        'flex w-full min-w-0 items-end gap-2 rounded-xl border border-input bg-background p-2',
+        'transition-colors focus-within:border-primary/50'
+      )}
+    >
       <TextareaAutosize
         ref={textInput}
-        maxRows={10}
+        maxRows={6}
         minRows={1}
-        placeholder="Add Comment..."
+        placeholder="Write a comment..."
         className={cn(
-          "flex-1 min-h-11 w-full resize-none bg-transparent px-4 py-3 text-sm outline-none placeholder:text-muted-foreground disabled:opacity-50"
+          'min-h-9 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-sm',
+          'leading-5 outline-none placeholder:text-muted-foreground'
         )}
       />
 
       <button
+        type="button"
         onClick={handleSend}
-        className="mb-1 mr-1 p-2.5 bg-primary text-primary-foreground rounded-full hover:scale-105 active:scale-95 transition-all disabled:opacity-50 shadow-sm"
+        // disabled={!textInput.current?.value?.trim()}
+        aria-label="Send comment"
+        className={cn(
+          'mb-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg',
+          'bg-primary text-primary-foreground transition-colors hover:bg-primary/90',
+          'active:scale-95 disabled:cursor-not-allowed disabled:opacity-50'
+        )}
       >
-        <ArrowUp className="w-4 h-4 stroke-[3px]" />
+        <ArrowUp className="h-4 w-4" />
       </button>
-
     </div>
   )
 }

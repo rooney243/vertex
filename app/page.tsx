@@ -14,13 +14,15 @@ const page = async () => {
   try {
     const session = await getSession();
     url = session ? "/dashboard" : "/log-in";
-  } catch {
+
+    if (platform && homePage && session) {
+    return <Home />;
+  }  
+} catch {
     url = "/register";
   }
 
-  if (platform && homePage) {
-    return <Home />;
-  }
+  
 
   redirect(url);
 };
